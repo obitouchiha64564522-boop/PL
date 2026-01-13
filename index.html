@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>PEDRO LUCAS</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #0b1a2e, #000);
+  overflow: hidden;
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+}
+
+/* estrelas */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 50%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 20%, #fff, transparent);
+  animation: estrelas 30s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes estrelas {
+  from { transform: translateY(0); }
+  to { transform: translateY(1500px); }
+}
+
+/* FRASE — MAIS PRÓXIMA */
+.frase {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  text-align: center;
+  max-width: 85%;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+.frase span {
+  opacity: 0;
+  animation: aparecer 0.05s forwards;
+}
+
+@keyframes aparecer {
+  to { opacity: 1; }
+}
+
+/* ÓRBITA — CENTRALIZADA */
+.orbita {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+  width: 360px;
+  height: 360px;
+  z-index: 2;
+}
+
+.letra {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 2.2rem;
+  cursor: pointer;
+  transform-origin: -140px 0;
+  text-shadow: 0 0 18px rgba(0,150,255,0.8);
+  animation: girar 20s linear infinite;
+}
+
+.letra:hover {
+  color: #8ad8ff;
+  transform: rotate(0deg) translateX(140px) scale(1.4);
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg) translateX(140px); }
+  to { transform: rotate(360deg) translateX(140px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FRASE -->
+<div class="frase" id="frase"></div>
+
+<!-- ÓRBITA -->
+<div class="orbita">
+  <span class="letra" style="animation-delay:0s"  onclick="ir('P')">P</span>
+  <span class="letra" style="animation-delay:2s"  onclick="ir('E')">E</span>
+  <span class="letra" style="animation-delay:4s"  onclick="ir('D')">D</span>
+  <span class="letra" style="animation-delay:6s"  onclick="ir('R')">R</span>
+  <span class="letra" style="animation-delay:8s"  onclick="ir('O')">O</span>
+
+  <span class="letra" style="animation-delay:10s" onclick="ir('L')">L</span>
+  <span class="letra" style="animation-delay:12s" onclick="ir('U')">U</span>
+  <span class="letra" style="animation-delay:14s" onclick="ir('C')">C</span>
+
+  <!-- A DE LUCAS → IMAGEM -->
+  <span class="letra" style="animation-delay:16s" onclick="irImagem()">A</span>
+
+  <span class="letra" style="animation-delay:18s" onclick="ir('S')">S</span>
+</div>
+
+<script>
+/* FRASE DIGITADA */
+const texto = "vc me fez enxergar o mundo de forma diferente meu pequeno astronauta (clique nas letras)";
+const frase = document.getElementById("frase");
+
+[...texto].forEach((l, i) => {
+  const span = document.createElement("span");
+  span.textContent = l;
+  span.style.animationDelay = `${i * 0.04}s`;
+  frase.appendChild(span);
+});
+
+/* LINKS */
+function ir(letra) {
+  const links = {
+    P: "https://lord777777777.github.io/pacto/",
+    E: "https://lord777777777.github.io/intropm/",
+    D: "https://lord777777777.github.io/pudim/",
+    R: "https://lord777777777.github.io/rpg/",
+    O: "https://lord777777777.github.io/soul-eater/",
+    L: "https://lord777777777.github.io/trap/",
+    U: "https://lord777777777.github.io/agua/",
+    C: "https://lord777777777.github.io/carta/",
+    S: "https://lord777777777.github.io/girafa/"
+  };
+  window.location.href = links[letra];
+}
+
+/* A DE LUCAS img*/
+function irImagem() {
+  window.open("https://files.catbox.moe/zahw91.jpg", "_blank");
+}
+</script>
+
+</body>
+</html>
